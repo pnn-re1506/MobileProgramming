@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <uses-permission android:name="android.permission.CAMERA" />
+
+    <!-- android:required="false": this app degrades (no photo feature) rather
+         than becoming uninstallable on a device/emulator with no camera at
+         all, which several of this course's own emulator images are. -->
+    <uses-feature android:name="android.hardware.camera" android:required="false" />
+
+    <application
+        android:label="JetPackNavigatePeopleRoomCrudPhotoStarter"
+        android:allowBackup="true">
+        <activity
+            android:name=".MainActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- Hands the camera app a content:// Uri it's allowed to write a
+             full-resolution photo into, without this app's private files
+             directory ever being made world-readable. See PhotoFiles.kt
+             and the instructor guide's FileProvider section for why this
+             is required (not optional) on Android 10+. -->
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="com.example.jetpacknavigatepeopleroomcrudphoto.fileprovider"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/file_paths" />
+        </provider>
+    </application>
+
+</manifest>

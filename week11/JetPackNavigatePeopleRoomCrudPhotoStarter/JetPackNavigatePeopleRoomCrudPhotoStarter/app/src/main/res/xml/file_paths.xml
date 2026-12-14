@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Declares exactly one subdirectory of this app's private storage as
+    something the FileProvider is allowed to hand out a content:// Uri
+    for: files/photos, matching PhotoFiles.kt's
+    File(context.filesDir, "photos"). Nothing outside this one named
+    path is ever exposed, no matter what Uri another app tries to ask
+    this provider for.
+-->
+<paths xmlns:android="http://schemas.android.com/apk/res/android">
+    <files-path name="photos" path="photos/" />
+</paths>
